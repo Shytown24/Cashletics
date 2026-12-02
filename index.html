@@ -2,107 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Opened from the CASHLETICS home-screen icon: go straight to the client app, like before.
+  if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) location.replace('app/');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CASHLETICS</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CASHLETICS">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CASHLETICS | Personal Trainer in Dallas for Busy Professionals</title>
+<meta name="description" content="Private personal training in Dallas for busy professionals who want to build muscle, lose fat, feel better and still move like an athlete. Coaching, InBody scans and your own training app.">
+<meta property="og:title" content="CASHLETICS | Personal Training in Dallas">
+<meta property="og:description" content="Get strong, lean and athletic around a busy schedule. Private 1-on-1 coaching in Dallas.">
+<meta property="og:image" content="icon-1024.png">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#1E2B25">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
-<style>
-  /* ===== Paste your Client Portal link (ends in /exec) into PORTAL_URL below ===== */
-  :root{--navy:#1E2B25;--bg:#0F1714;--tab:#172420}
-  html,body{margin:0;height:100%;background:var(--navy);overflow:hidden}
-  body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-  #app{flex:1;width:100%;border:0;display:block;background:var(--bg)}
-  #foot{height:env(safe-area-inset-bottom,0px);background:var(--tab)}
-  #splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--navy);transition:opacity .25s;z-index:2}
-  .logo{position:relative;width:230px;height:230px;margin:0 auto;}
-  .logo img{position:absolute;left:0;top:0;width:100%;height:100%}
-  .logo img.dol{left:32.5352%;top:34.9296%;width:35.493%;height:29.0141%;-webkit-animation:dolspin 3.6s linear infinite;animation:dolspin 3.6s linear infinite;will-change:transform}
-  @-webkit-keyframes dolspin{0%{-webkit-transform:scaleX(1)}12.5%{-webkit-transform:scaleX(.71)}25%{-webkit-transform:scaleX(0)}37.5%{-webkit-transform:scaleX(-.71)}50%{-webkit-transform:scaleX(-1)}62.5%{-webkit-transform:scaleX(-.71)}75%{-webkit-transform:scaleX(0)}87.5%{-webkit-transform:scaleX(.71)}100%{-webkit-transform:scaleX(1)}}
-  @keyframes dolspin{0%{transform:scaleX(1)}12.5%{transform:scaleX(.71)}25%{transform:scaleX(0)}37.5%{transform:scaleX(-.71)}50%{transform:scaleX(-1)}62.5%{transform:scaleX(-.71)}75%{transform:scaleX(0)}87.5%{transform:scaleX(.71)}100%{transform:scaleX(1)}}
-  @media (prefers-reduced-motion:reduce){.logo img.dol{-webkit-animation:none;animation:none}}
-  #splash .logo{width:260px;height:260px}
-  #splash.gone{opacity:0;pointer-events:none}
-  #err{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));color:#F2F4F1;font:15px/1.4 -apple-system,system-ui,sans-serif;text-align:center;display:none;z-index:3}
-  #err a{color:#F2F4F1}
-</style>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(function (OneSignal) {
-    // the page lives in /Cashletics/, so the worker file and its scope are set there, not at the site root
-    OneSignal.init({ appId: "0109fa4b-0f3f-4071-8485-fede78d2abbf", safari_web_id: "web.onesignal.auto.040fbea3-5bf4-4f81-a6ad-042d48246d00",
-      serviceWorkerPath: "Cashletics/OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/Cashletics/" },
-      welcomeNotification: { title: "You're all set", message: "Workout reminders from Cash will show up here." } });
-  });
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "CASHLETICS",
+  "description": "Private 1-on-1 personal training in Dallas for busy professionals: strength, body recomposition and athletic movement.",
+  "founder": { "@type": "Person", "name": "Cash Shy", "jobTitle": "Personal Trainer" },
+  "areaServed": { "@type": "City", "name": "Dallas, TX" },
+  "image": "icon-1024.png"
+}
 </script>
-<style>
-  #push{display:none;align-items:center;gap:10px;padding:10px 14px;background:var(--tab);color:#F2F4F1;font:14px/1.3 -apple-system,system-ui,sans-serif;border-top:1px solid #2a3a33}
-  #push span{flex:1}
-  #push button{font:inherit;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
-  #pushGo{background:#F2F4F1;color:#1E2B25;font-weight:600}
-  #pushX{background:none;color:#F2F4F1;opacity:.7;padding:8px}
-</style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="logo"><img src="logo-base.png?v=4" alt=""><img class="dol" src="logo-dol.png?v=4" alt=""></div></div>
-<iframe id="app" title="CASHLETICS" allow="clipboard-write"></iframe>
-<div id="push"><span>Get workout reminders on this phone?</span><button id="pushGo">Turn on</button><button id="pushX" aria-label="Not now">&#10005;</button></div>
-<div id="foot"></div>
-<p id="err" role="alert">Taking a while to load. <a id="direct" href="#">Open the portal directly</a></p>
-<script>
-  var PORTAL_URL = 'https://script.google.com/macros/s/AKfycbz7DJRu0jVk8m0cR7NOuaT_ri4D17fwPsX9iUQXtwkxWdk24G8Q5xBF7Oy4WZGxywQ/exec';
-  var f = document.getElementById('app'), sp = document.getElementById('splash');
-  document.getElementById('direct').href = PORTAL_URL;
-  f.addEventListener('load', function () { setTimeout(function () { sp.classList.add('gone'); }, 150); });
-  f.src = PORTAL_URL + (PORTAL_URL.indexOf('?') < 0 ? '?' : '&') + 'embed=1';   // tells the portal this app already handles the notch space
-  setTimeout(function () { if (!sp.classList.contains('gone')) document.getElementById('err').style.display = 'block'; }, 12000);
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon-180.png?v=2" alt="">CASHLETICS</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#about">About</a>
+    <a href="blog/">Blog</a>
+    <a href="app/">Client login</a>
+    <a class="btn" href="#start">Start here</a>
+  </nav>
+</div></header>
 
-  // Keeps the portal's sign-in here, because phones wipe what the portal saves inside its Google frame.
-  var TOKEN_KEY = 'cashletics-token', BUNDLE_KEY = 'cashletics-bundle';   // the last screen too, so the next open shows at once
-  window.addEventListener('message', function (e) {
-    var d = e.data;
-    // only the portal frame inside this page, never another site that opened this one
-    if (!e.source || e.source.top !== window) return;
-    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !d || typeof d !== 'object') return;
-    try {
-      if (d.cashletics === 'getToken') e.source.postMessage({ cashletics: 'token', token: localStorage.getItem(TOKEN_KEY) || '', bundle: localStorage.getItem(BUNDLE_KEY) || '' }, e.origin);
-      else if (d.cashletics === 'bundle') { if (typeof d.json === 'string' && d.json.length < 3000000) localStorage.setItem(BUNDLE_KEY, d.json); }
-      else if (d.cashletics === 'token') { if (d.token) localStorage.setItem(TOKEN_KEY, String(d.token)); else { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(BUNDLE_KEY); } syncPush(); }
-    } catch (err) {}
-  });
-  // Workout reminders (OneSignal). The sign-in token starts with the ClientID, so the phone is tied to that client.
-  function pushClientId() {
-    try { var t = localStorage.getItem(TOKEN_KEY) || ''; return atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')).split('|')[0]; } catch (e) { return ''; }
-  }
-  function syncPush() {
-    OneSignalDeferred.push(async function (OS) {
-      var bar = document.getElementById('push'), id = pushClientId();
-      try {
-        if (!id) { await OS.logout(); bar.style.display = 'none'; return; }
-        await OS.login(id);
-        var snoozed = Number(localStorage.getItem('cashletics-push-snooze') || 0) > Date.now();
-        bar.style.display = (OS.Notifications.isPushSupported() && !(OS.Notifications.permission && OS.User.PushSubscription.optedIn) && !snoozed) ? 'flex' : 'none';
-      } catch (e) {}
-    });
-  }
-  document.getElementById('pushGo').onclick = function () {
-    OneSignalDeferred.push(async function (OS) {
-      try { await OS.Notifications.requestPermission(); if (OS.Notifications.permission) await OS.User.PushSubscription.optIn(); } catch (e) {}
-      if (OS.Notifications.permission && OS.User.PushSubscription.optedIn) document.getElementById('push').style.display = 'none';
-      else alert('Notifications are off for this app. On your iPhone open Settings, then Notifications, then CASHLETICS, turn on Allow Notifications, and come back.');   // iOS only asks once; after that the phone's own setting decides
-    });
-  };
-  document.getElementById('pushX').onclick = function () {
-    try { localStorage.setItem('cashletics-push-snooze', String(Date.now() + 7 * 864e5)); } catch (e) {}
-    document.getElementById('push').style.display = 'none';
-  };
-  syncPush();
-</script>
+<main>
+<div class="hero"><div class="wrap">
+  <h1>Get strong, lean and athletic, around a busy schedule.</h1>
+  <p class="lead">Private 1-on-1 personal training in Dallas for professionals who want to build muscle, lose fat, feel better every day, and still be the one who can play on Sunday.</p>
+  <div class="ctas"><a class="btn" href="#start">Book a free consult</a><a class="btn ghost" href="#how">See how it works</a></div>
+</div></div>
+
+<section id="who"><div class="wrap">
+  <h2>Built for people who are busy, not soft</h2>
+  <p class="sub">You work hard, your time is tight, and you are done with random workouts that leave you sore but not better. You want a plan that fits your week and results you can measure.</p>
+  <div class="grid">
+    <div class="card"><h3>Build muscle, lose fat</h3><p>Body recomposition tracked with real numbers, not guesses: InBody scans every 6 weeks.</p></div>
+    <div class="card"><h3>Feel better day to day</h3><p>Less stiffness, more energy, and a body that handles long days at the desk and weekends on the field.</p></div>
+    <div class="card"><h3>Move like an athlete</h3><p>Strength, power and mobility in every block, so you stay quick and capable, not just bigger.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Simple, structured, and fully coached.</p>
+  <div class="grid">
+    <div class="card"><div class="step">STEP 1</div><h3>Free consult</h3><p>We talk about your goals, your schedule, your training history and anything that hurts.</p></div>
+    <div class="card"><div class="step">STEP 2</div><h3>Scan and assess</h3><p>An InBody scan and a movement check give us your starting numbers.</p></div>
+    <div class="card"><div class="step">STEP 3</div><h3>6-week training blocks</h3><p>Coached sessions at a private Dallas gym, with a plan that progresses every week.</p></div>
+    <div class="card"><div class="step">STEP 4</div><h3>Rescan and level up</h3><p>Every 6 weeks we rescan, review what changed, and build the next block.</p></div>
+  </div>
+</div></section>
+
+<section id="get"><div class="wrap">
+  <h2>What you get</h2>
+  <ul class="ticks">
+    <li>1-on-1 coached sessions in a private gym, with no crowds and no waiting for equipment</li>
+    <li>Your own CASHLETICS app: today's workout, demo videos, your numbers from last time, and progress charts</li>
+    <li>Calorie and protein targets matched to your goal</li>
+    <li>Weekly check-ins so your coach knows how sleep, stress and energy are going</li>
+    <li>InBody body-composition scans every 6 weeks</li>
+  </ul>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About Cash</h2>
+  <!-- TODO Cash: swap this for your own story, certifications and a photo of you coaching -->
+  <p class="sub">I'm Cash Shy, a Dallas personal trainer and the coach behind CASHLETICS. I train busy professionals who want to look and feel athletic again. Every client gets a plan written for them, coached in person, and tracked in their own app, so nothing is left to guesswork.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Where do we train?</summary><p>At a private gym in Dallas. Exact location is shared when you book.</p></details>
+  <details><summary>How many sessions a week?</summary><p>Most clients train 2 to 3 times a week. We pick what fits your schedule and goal.</p></details>
+  <details><summary>I haven't trained in years. Is that OK?</summary><p>Yes. Your first block starts where you are and builds from there.</p></details>
+  <details><summary>Do you help with nutrition?</summary><p>Yes. You get calorie and protein targets and a simple daily checklist in your app.</p></details>
+</div></section>
+
+<section id="start" class="cta"><div class="wrap">
+  <h2>Ready to start?</h2>
+  <p class="sub" style="margin-left:auto;margin-right:auto">Book a free consult. No pressure, just a conversation about your goals.</p>
+  <!-- TODO Cash: put your real phone number and email in these two links -->
+  <div class="ctas"><a class="btn" href="sms:+1XXXXXXXXXX">Text Cash</a><a class="btn ghost" href="mailto:YOUR-EMAIL@example.com?subject=Free%20consult">Email</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© CASHLETICS · Personal training in Dallas, TX</span>
+  <span><a href="blog/">Blog</a> · <a href="app/">Client login</a></span>
+</div></footer>
 </body>
 </html>
