@@ -29,7 +29,6 @@
   "name": "CASHLETICS",
   "description": "Strength and movement coaching in Dallas with Cash Shy. In person at Recess Fitness Club or private training, plus remote coaching.",
   "url": "https://cashletics.co/",
-  "telephone": "+1-702-423-9071",
   "email": "cash@cashletics.co",
   "founder": { "@type": "Person", "name": "Cash Shy", "jobTitle": "Personal Trainer" },
   "areaServed": { "@type": "City", "name": "Dallas, TX" },
@@ -64,7 +63,7 @@
       <div class="cred"><span><b>Cash Shy</b></span><span>ACE Certified Personal Trainer</span><span>Former D1 baseball player</span></div>
       <div class="ctas">
         <a class="btn primary" href="#apply">Apply for coaching</a>
-        <a class="btn" href="sms:+17024239071">Text Cash · (702) 423-9071</a>
+        <a class="btn" href="#coaching">See coaching options</a>
       </div>
     </div>
   </section>
@@ -229,7 +228,7 @@
         <details><summary>I have an old injury. Can I still train?</summary><p>Usually, yes. I adjust exercise choice, range of motion and loading around what you tolerate. I'm a personal trainer, not a medical provider, so if something needs diagnosis or rehab, I'll ask you to check with your doctor or physical therapist and work alongside their guidance.</p></details>
         <details><summary>Do you do nutrition?</summary><p>I set calorie and protein targets and coach practical habits that support your training. I don't write medical meal plans or replace a registered dietitian.</p></details>
         <details><summary>I'm already a client. Where's my app?</summary><p>Tap <a href="app/">Client login</a>, sign in, then use Share → Add to Home Screen so it opens like an app.</p></details>
-        <details><summary>How do I get started?</summary><p>Fill out the application below or text me at <a href="sms:+17024239071">(702) 423-9071</a>. I'll reply within 24 hours to see if we're a good fit and set up your free intro session.</p></details>
+        <details><summary>How do I get started?</summary><p>Fill out the application below. Leave your phone number if you'd rather I text you. I'll reply within 24 hours to see if we're a good fit and set up your free intro session.</p></details>
       </div>
     </div>
   </section>
@@ -246,7 +245,7 @@
           <li>I reply to talk goals and schedule</li>
           <li>We book your free intro session</li>
         </ol>
-        <p class="muted">Rather text? <a href="sms:+17024239071">(702) 423-9071</a></p>
+        <p class="muted">Rather text? Leave your number in the form and I'll text you.</p>
       </div>
 
       <form id="applyForm" novalidate>
@@ -254,7 +253,7 @@
           <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" maxlength="100" required></label>
           <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
         </div>
-        <label for="f-phone">Phone <small>optional</small><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label for="f-phone">Phone <small>optional, if you'd like a text back</small><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
         <fieldset>
           <legend>What are you interested in?</legend>
           <div class="chips">
@@ -280,7 +279,7 @@
   <div class="wrap foot">
     <div><a href="#top" aria-label="CASHLETICS home"><img class="foot-lockup" src="lockup.jpg" alt="CASHLETICS · Create A Stronger Human"></a><p class="muted" style="margin-top:6px">Create A Stronger Human · Personal training by Cash Shy · CASH Collective LLC · Dallas, TX</p></div>
     <div class="muted" style="display:grid;gap:4px;text-align:left">
-      <span><a href="sms:+17024239071">(702) 423-9071</a> · <a href="mailto:cash@cashletics.co">cash@cashletics.co</a></span>
+      <span><a href="mailto:cash@cashletics.co">cash@cashletics.co</a></span>
       <span>Instagram <a href="https://instagram.com/cashletics.co">@cashletics.co</a></span>
       <span><a href="blog/">Blog</a> · <a href="app/">Client login</a> · <a href="privacy.html">Privacy</a></span>
       <span>© 2026 CASH Collective LLC</span>
@@ -301,7 +300,7 @@ document.getElementById('applyForm').addEventListener('submit', function (e) {
   // no-cors: Apps Script answers from another domain, so the browser can't read the reply; a network failure still lands in catch
   fetch(APPLY_URL, { method: 'POST', mode: 'no-cors', body: data })
     .then(function () { f.querySelectorAll('input,textarea,button').forEach(function (x) { x.disabled = true; }); go.hidden = true; document.getElementById('sent').hidden = false; })
-    .catch(function () { go.disabled = false; go.textContent = 'Send application'; err.innerHTML = 'That didn\'t send. Please text me at <a href="sms:+17024239071">(702) 423-9071</a> instead.'; err.hidden = false; });
+    .catch(function () { go.disabled = false; go.textContent = 'Send application'; err.innerHTML = 'That didn\'t send. Please try again in a minute, or email <a href="mailto:cash@cashletics.co">cash@cashletics.co</a>.'; err.hidden = false; });
 });
 (function(){var sw=document.getElementById('swipe');if(!sw)return;var tabs=document.querySelectorAll('.sw-tab'),cards=sw.children;
 function go(i){for(var k=0;k<cards.length;k++)cards[k].hidden=k!==i;tabs.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-selected',k===i?'true':'false')})}
